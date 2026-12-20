@@ -1,0 +1,104 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+// CSS
+const styles = `
+  body { font-family: Arial, sans-serif; margin: 40px; }
+  h1 { text-align: center; color: darkblue; }
+  .info { margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid black; padding: 8px; text-align: left; }
+  th { background-color: lightgray; }
+`;
+
+// Function component: heading
+function Resume_Header() {
+  return <h1>Resume Details</h1>;
+}
+
+// Class component: personal details
+class Resume_Person_Info extends React.Component {
+  render() {
+    return (
+      <div className="info">
+        <p><b>Name:</b> Prashanth K</p>
+        <p><b>Address:</b> Kengeri</p>
+        <p><b>Phone No:</b> 1234567890</p>
+        <p><b>Email id:</b> prashanthk@rvce.edu.in</p>
+      </div>
+    );
+  }
+}
+
+// Class component: one table row (receives props)
+class EdRow extends React.Component {
+  render() {
+    return (
+      <tr>
+        <td>{this.props.id}</td>
+        <td>{this.props.name}</td>
+        <td>{this.props.place}</td>
+        <td>{this.props.stddeg}</td>
+        <td>{this.props.grade}</td>
+      </tr>
+    );
+  }
+}
+
+// Class component: table (passes props to EdRow)
+class EdTable extends React.Component {
+  render() {
+    const education = [
+      { id: 1, name: "National Public School", place: "Bengaluru", stddeg: "10th", grade: "A+" },
+      { id: 2, name: "Indian Institute of Science", place: "Bengaluru", stddeg: "under grade", grade: "9.8" },
+    ];
+
+    const edudetails = education.map((educ) => (
+      <EdRow
+        key={educ.id}
+        id={educ.id}
+        name={educ.name}
+        place={educ.place}
+        stddeg={educ.stddeg}
+        grade={educ.grade}
+      />
+    ));
+
+    return (
+      <table>
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>place</th>
+            <th>education</th>
+            <th>grade</th>
+          </tr>
+        </thead>
+        <tbody>{edudetails}</tbody>
+      </table>
+    );
+  }
+}
+
+// Class component: wrapper
+class Education extends React.Component {
+  render() {
+    return (
+      <section>
+        <EdTable />
+      </section>
+    );
+  }
+}
+
+// Display everything
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <style>{styles}</style>
+    <Resume_Header />
+    <Resume_Person_Info />
+    <Education />
+  </React.StrictMode>
+);
