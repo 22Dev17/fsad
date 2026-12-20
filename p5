@@ -1,0 +1,85 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+// CSS
+const styles = `
+  body { font-family: Arial, sans-serif; margin: 40px; }
+  h1 { color: darkblue; }
+  input { display: block; padding: 8px; margin-top: 12px; width: 250px; }
+  button { padding: 8px 16px; margin-top: 12px; }
+  .error { color: red; font-size: 14px; }
+`;
+
+class RegistrationForm extends React.Component {
+  state = { name: "", email: "", password: "", errors: {} };
+
+  // Check all fields, return true if there are no errors
+  validate = () => {
+    const { name, email, password } = this.state;
+    const errors = {};
+
+    if (!name) {
+      errors.name = "Name is required";
+    } else if (!/^[A-Za-z ]{3,}$/.test(name)) {
+      errors.name = "Name must be at least 3 letters";
+    }
+
+    if (!email) {
+      errors.email = "Email is required";
+    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+      errors.email = "Email is invalid";
+    }
+
+    if (!password) {
+      errors.password = "Password is required";
+    } else if (!/^.{8,}$/.test(password)) {
+      errors.password = "Password must be at least 8 characters";
+    }
+
+    this.setState({ errors });
+    return Object.keys(errors).length === 0;
+  };
+
+  // Runs on every key press
+  handleChange = (e) => {
+    this.setState({ [e.target.name]: e.target.value });
+  };
+
+  // Runs when Register is clicked
+  handleSubmit = (e) => {
+    e.preventDefault();
+    if (this.validate()) {
+      alert("Form submitted!");
+      this.setState({ name: "", email: "", password: "", errors: {} });
+    }
+  };
+
+  render() {
+    const { name, email, password, errors } = this.state;
+    return (
+      <div>
+        <h1>Registration form for USER Input:</h1>
+        <form onSubmit={this.handleSubmit}>
+          <input name="name" placeholder="Name" value={name} onChange={this.handleChange} />
+          <div className="error">{errors.name}</div>
+
+          <input name="email" placeholder="Email" value={email} onChange={this.handleChange} />
+          <div className="error">{errors.email}</div>
+
+          <input name="password" type="password" placeholder="Password" value={password} onChange={this.handleChange} />
+          <div className="error">{errors.password}</div>
+
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    );
+  }
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <style>{styles}</style>
+    <RegistrationForm />
+  </React.StrictMode>
+);
