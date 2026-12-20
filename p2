@@ -1,0 +1,102 @@
+const path = require('path');
+const express = require('express');
+const app = express();
+const port = 3000;
+
+//middleware for static files
+app.use(express.static(path.join(__dirname)));
+//middleware for parsing url
+app.use(express.urlencoded({extended:true}));
+
+app.get('/submit-get',(req,res)=>{
+    const name=req.query.name;
+    const branch=req.query.branch;
+    const semester=req.query.semester;
+
+    const htmlresponse = `
+    <h2>Student Response</h2>
+    <p>Name: <b>${name}</b></p>
+    <p>Branch: <u>${branch}</u></p>
+    <p>Semester: ${semester}</p>
+    <br><a href="/">Go Back</a>
+    `;
+    res.send(htmlresponse);
+});
+
+app.post('/submit-post',(req,res)=>{
+  const name=req.body.name;
+  const branch=req.body.branch;
+  const semester=req.body.semester;
+
+   const htmlresponse = `
+    <h2>Student Response</h2>
+    <p>Name: <b>${name}</b></p>
+    <p>Branch: <u>${branch}</u></p>
+    <p>Semester: ${semester}</p>
+    <br><a href="/">Go Back</a>
+    `;
+    res.send(htmlresponse);
+});
+
+app.listen(port,()=>{
+    console.log("listening on port...");
+});
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{
+            padding: 20px;
+        }
+        form{
+            margin-bottom:20px;
+            border: 1px solid #ccc;
+            padding:20px;
+            background-color: azure;
+        }
+        button{
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Information</h2>
+
+        <form action="/submit-get" method="get">
+            <h3>Using GET Method</h3>
+            <label for="name-get">Name:</label>
+            <input type="text" name="name" id="name-get" required>
+
+             <label for="branch-get">Branch:</label>
+            <input type="text" name="branch" id="branch-get" required>
+
+             <label for="semester-get">Semester:</label>
+            <input type="text" name="Semester" id="sem-get" required>
+
+            <button type="submit">SUBMIT (GET)</button>
+        </form>
+
+         <form action="/submit-post" method="post">
+            <h3>Using POST Method</h3>
+            <label for="name-post">Name:</label>
+            <input type="text" name="name" id="name-post" required>
+
+             <label for="branch-post">Branch:</label>
+            <input type="text" name="branch" id="branch-post" required>
+
+             <label for="semester-post">Semester:</label>
+            <input type="text" name="semester" id="sem-post" required>
+
+            <button type="submit">SUBMIT (POST)</button>
+        </form>
+
+
+    </div>
+</body>
+</html>
